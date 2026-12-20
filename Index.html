@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rufaqa Book Issuing Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <div id="loginSection" class="login-container">
+        <div class="login-box">
+            <h1>Book Issuing Portal</h1>
+            <p>Admin Login</p>
+
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Admin Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+
+        <header>
+            <h2>Rufaqa Book Issuing Portal</h2>
+            <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <main>
+            <h1>Admin Dashboard</h1>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Rufaqa</h3>
+                    <h2 id="studentCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Books Issued</h3>
+                    <h2 id="issuedCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Books Returned</h3>
+                    <h2 id="returnedCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Books Pending</h3>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+            <!-- Add Rafeeq -->
+            <section class="panel">
+                <h2>Add Rafeeq</h2>
+
+                <form id="studentForm">
+                    <input type="text" id="studentName"
+                        placeholder="Rafeeq Name" required>
+
+                    <input type="text" id="rollNumber"
+                        placeholder="Reg#" required>
+
+                    <input type="text" id="className"
+                        placeholder="Usra">
+
+                    <button type="submit">Add Rafeeq</button>
+                </form>
+            </section>
+
+            <!-- Rafeeq Records -->
+            <section class="panel">
+                <h2>Rafeeq Records</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rafeeq Name</th>
+                                <th>Reg#</th>
+                                <th>Usra</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ISSUE BOOKS -->
+            <section class="panel">
+                <h2>Issue Books to Rafeeq</h2>
+
+                <form id="issueForm">
+
+                    <div class="issue-layout">
+
+    <div class="issue-field">
+        <label for="studentSelect">Select Rafiq</label>
+
+        <select id="studentSelect" required>
+            <option value="">Select Rafiq</option>
+        </select>
+    </div>
+
+    <div class="issue-field">
+        <label for="issueDate">Book Issuance Date</label>
+
+        <input type="date" id="issueDate" required>
+    </div>
+
+    <div class="issue-field">
+        <label>Select Books</label>
+
+        <div id="bookSelect" class="book-checkbox-list">
+            Loading books...
+        </div>
+    </div>
+
+</div>
+
+                    <div class="deadline-preview">
+                        <p>Selected Books: <strong id="selectedCount">0</strong></p>
+                        <p>Allowed Time: <strong id="allowedDays">0 days</strong></p>
+                        <p>Deadline: <strong id="deadlinePreview">Select books first</strong></p>
+                    </div>
+
+                    <button type="submit" id="issueButton">
+                        Issue Selected Books
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- ISSUED BOOKS -->
+            <section class="panel">
+                <h2>Issued Books Record</h2>
+                <p class="section-description">
+                    Click View Details to see all books issued to a Rufaq.
+                </p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rufaq</th>
+                                <th>Reg#</th>
+                                <th>Total Books</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="issuesTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <p id="message"></p>
+        </main>
+    </div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
